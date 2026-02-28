@@ -1,0 +1,42 @@
+<div class="container">
+  <h1>ユーザー一覧</h1>
+
+  <p><%= link_to "← タイムラインへ戻る", root_path, class: "nav-link" %></p>
+
+  <div class="user-info">
+    ログインユーザー: <strong><%= @current_user.name %></strong>
+  </div>
+
+  <% if notice.present? %>
+    <div class="notice"><%= notice %></div>
+  <% end %>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>名前</th>
+        <th>投稿数</th>
+        <th>アクション</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= link_to user.name, user_path(user) %></td>
+          <td><%= user.articles.count %></td>
+          <td>
+            <% if @current_user.following?(user) %>
+              <%= button_to "フォロー解除", unfollow_user_path(user), method: :delete, class: "btn btn-unfollow" %>
+            <% else %>
+              <%= button_to "フォロー", follow_user_path(user), method: :post, class: "btn btn-follow" %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <nav class="pagy-nav">
+    <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+  </nav>
+</div>

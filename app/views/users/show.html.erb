@@ -1,0 +1,39 @@
+<div class="container">
+  <p>
+    <%= link_to "← ユーザー一覧へ戻る", users_path, class: "nav-link" %> |
+    <%= link_to "タイムラインへ", root_path, class: "nav-link" %>
+  </p>
+
+  <h1><%= @user.name %></h1>
+
+  <div class="user-stats">
+    <span class="stat">投稿数: <strong><%= @articles.count %></strong>件</span>
+    <span class="stat">フォロワー: <strong><%= @user.followers.count %></strong>人</span>
+    <span class="stat">フォロー中: <strong><%= @user.following.count %></strong>人</span>
+  </div>
+
+  <% if @user != @current_user %>
+    <div class="action-area">
+      <% if @current_user.following?(@user) %>
+        <%= button_to "フォロー解除", unfollow_user_path(@user), method: :delete, class: "btn btn-unfollow" %>
+      <% else %>
+        <%= button_to "フォロー", follow_user_path(@user), method: :post, class: "btn btn-follow" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <h2>投稿一覧</h2>
+
+  <% if @articles.any? %>
+    <div class="articles-list">
+      <% @articles.each do |article| %>
+        <div class="article-card">
+          <p class="article-content"><%= article.comment %></p>
+          <small class="article-date"><%= article.created_at.strftime("%Y年%m月%d日 %H:%M") %></small>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="no-content">まだ投稿がありません。</p>
+  <% end %>
+</div>

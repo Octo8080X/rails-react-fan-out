@@ -1,0 +1,35 @@
+# PostgreSQL configuration
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: postgres
+  username: rails
+  password: password
+
+development:
+  primary:
+    <<: *default
+    database: myapp_development
+  queue:
+    <<: *default
+    database: myapp_queue_development
+    migrations_paths: db/queue_migrate
+
+test:
+  primary:
+    <<: *default
+    database: myapp_test
+  queue:
+    <<: *default
+    database: myapp_queue_test
+    migrations_paths: db/queue_migrate
+
+production:
+  primary:
+    <<: *default
+    database: myapp_production
+  queue:
+    <<: *default
+    database: myapp_queue_production
+    migrations_paths: db/queue_migrate

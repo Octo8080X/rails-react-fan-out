@@ -1,0 +1,66 @@
+services:
+  web:
+    build: .
+    command: tail -f /dev/null
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redis
+      - postgres
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgres://rails:password@postgres:5432/myapp_development
+
+  worker:
+    build: .
+    command: tail -f /dev/null
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - postgres
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgres://rails:password@postgres:5432/myapp_development
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=rails
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=myapp_development
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  deno:
+    image: denoland/deno:latest
+    volumes:
+      - ./deno:/app
+      - ./public:/app/public
+    ports:
+      - "8000:8000"
+    stdin_open: true
+    tty: true
+    working_dir: /app
+    entrypoint: [""]
+    command: ["sleep", "infinity"]
+
+
+volumes:
+  redis_data:
+  postgres_data:

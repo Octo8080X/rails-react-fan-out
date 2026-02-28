@@ -1,0 +1,65 @@
+# Rails
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+.byebug_history
+
+# SQLite (if any)
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Bundle
+/vendor/bundle
+
+# Bootsnap cache
+tmp/cache/bootsnap*
+
+# ActiveStorage / ActionCable / Solid Queue
+/storage/*.sqlite3
+
+# Node modules (Deno/Vite)
+node_modules/
+deno/node_modules/
+
+# Vite build output
+deno/dist/
+public/vite/
+public/vite-dev/
+public/vite-test/
+public/assets/.vite/
+
+# Deno
+deno/.deno/
+deno/deno.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# Credentials (keep encrypted versions)
+/config/credentials/*.key
+/config/master.key
+
+# Coverage
+/coverage/
+
+# Ignore uploaded files in development
+/public/uploads/
