@@ -154,7 +154,10 @@ GEM
     nio4r (2.7.5)
     nokogiri (1.19.1-x86_64-linux-gnu)
       racc (~> 1.4)
-    pagy (6.5.0)
+    pagy (43.3.2)
+      json
+      uri
+      yaml
     parallel (1.27.0)
     parser (3.3.10.2)
       ast (~> 2.4.1)
@@ -279,6 +282,7 @@ GEM
     unicode-display_width (3.2.0)
       unicode-emoji (~> 4.1)
     unicode-emoji (4.2.0)
+    uri (1.1.1)
     useragent (0.16.11)
     web-console (4.2.1)
       actionview (>= 6.0.0)
@@ -289,6 +293,7 @@ GEM
       base64
       websocket-extensions (>= 0.1.0)
     websocket-extensions (0.1.5)
+    yaml (0.4.0)
     zeitwerk (2.7.5)
 
 PLATFORMS
@@ -300,7 +305,7 @@ DEPENDENCIES
   debug
   faker
   importmap-rails
-  pagy (~> 6.0)
+  pagy (~> 43.3)
   pg (~> 1.5)
   puma (>= 5.0)
   rails (~> 7.2.3)
