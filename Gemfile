@@ -21,7 +21,7 @@ gem "faker"
 gem "solid_queue"
 
 # Pagy for pagination
-gem "pagy", "~> 6.0"
+gem "pagy", "~> 43.3"
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
